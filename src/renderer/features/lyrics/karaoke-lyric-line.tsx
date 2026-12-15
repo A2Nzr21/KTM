@@ -3,7 +3,7 @@ import { ComponentPropsWithoutRef, memo, useMemo } from 'react';
 
 import styles from './karaoke-lyric-line.module.css';
 
-import { testRtl } from '/@/renderer/features/lyrics/api/lyrics-rtl';
+import { lyricDir, testRtl } from '/@/renderer/features/lyrics/api/lyrics-rtl';
 import { splitWordCues } from '/@/renderer/features/lyrics/api/split-word-cue';
 import { sanitize } from '/@/renderer/utils/sanitize';
 import { Box } from '/@/shared/components/box/box';
@@ -160,7 +160,7 @@ const renderOverlayCueLineRow = (
     variant: 'overlay-generic' | 'overlay-pronunciation' | 'overlay-translation',
     lineClassName: string,
 ) => (
-    <span className={lineClassName}>
+    <span className={lineClassName} dir={lyricDir(cueLine.value)}>
         {renderWordSpans(cueLine, lineIndex, cueLineIndex, false, variant)}
     </span>
 );
@@ -224,6 +224,7 @@ export const KaraokeLyricLine = memo(
                             >
                                 <span
                                     className={styles.agentText}
+                                    dir={lyricDir(cueLine.value)}
                                     id={
                                         cueLineIndex === 0
                                             ? `karaoke-anchor-${lineIndex}`
@@ -239,7 +240,10 @@ export const KaraokeLyricLine = memo(
                                     )}
                                 </span>
                                 {romajiCueLine && (
-                                    <span className={styles.overlayLine}>
+                                    <span
+                                        className={styles.overlayLine}
+                                        dir={lyricDir(romajiCueLine.value)}
+                                    >
                                         {renderWordSpans(
                                             romajiCueLine,
                                             lineIndex,
@@ -276,12 +280,14 @@ export const KaraokeLyricLine = memo(
                             dangerouslySetInnerHTML={{
                                 __html: sanitize(pronunciationFallbackText),
                             }}
+                            dir={lyricDir(pronunciationFallbackText)}
                         />
                     )}
                     {!hasSyncedTranslation && translatedText && translatedText !== text && (
                         <span
                             className={styles.translationLine}
                             dangerouslySetInnerHTML={{ __html: sanitize(translatedText) }}
+                            dir={lyricDir(translatedText)}
                         />
                     )}
                     {extraOverlays?.map((overlay, overlayIndex) => {
@@ -291,6 +297,7 @@ export const KaraokeLyricLine = memo(
                             return overlay.cueLines.map((cueLine, cueLineIndex) => (
                                 <span
                                     className={styles.overlayLine}
+                                    dir={lyricDir(cueLine.value)}
                                     key={`extra-overlay-${overlayIndex}-cue-${cueLineIndex}`}
                                 >
                                     {renderWordSpans(
@@ -309,6 +316,7 @@ export const KaraokeLyricLine = memo(
                                 <span
                                     className={styles.overlayLine}
                                     dangerouslySetInnerHTML={{ __html: sanitize(overlay.text) }}
+                                    dir={lyricDir(overlay.text)}
                                     key={`extra-overlay-${overlayIndex}`}
                                 />
                             );

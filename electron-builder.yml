@@ -1,5 +1,6 @@
 appId: org.ktt.ktm
 productName: KTM
+copyright: Copyright © 2026 A2Nzr21
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 compression: maximum
 electronVersion: 43.7.0

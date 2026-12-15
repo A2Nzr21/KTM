@@ -1,6 +1,6 @@
 {
     "name": "ktm",
-    "version": "1.17.8",
+    "version": "1.17.9",
     "description": "A modern self-hosted music player.",
     "keywords": [
         "subsonic",
@@ -9,15 +9,15 @@
         "react",
         "electron"
     ],
-    "homepage": "https://github.com/jeffvli/feishin",
+    "homepage": "https://github.com/A2Nzr21/KTM",
     "bugs": {
-        "url": "https://github.com/jeffvli/feishin/issues"
+        "url": "https://github.com/A2Nzr21/KTM/issues"
     },
     "license": "GPL-3.0",
     "author": {
-        "name": "jeffvli",
-        "email": "feishin@users.noreply.github.com",
-        "url": "https://github.com/jeffvli/"
+        "name": "A2Nzr21",
+        "email": "A2Nzr21@users.noreply.github.com",
+        "url": "https://github.com/A2Nzr21/"
     },
     "main": "./out/main/index.js",
     "scripts": {

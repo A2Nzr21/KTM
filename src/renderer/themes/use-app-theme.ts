@@ -114,7 +114,7 @@ export const useAppTheme = (overrideTheme?: AppTheme) => {
             const root = document.documentElement;
             root.style.setProperty(
                 '--theme-content-font-family',
-                'dynamic-font, "Noto Sans JP", "Noto Sans Hebrew", sans-serif',
+                'Vazirmatn, dynamic-font, "Noto Sans JP", "Noto Sans Hebrew", sans-serif',
             );
 
             if (!textStyleRef.current) {
@@ -131,7 +131,7 @@ export const useAppTheme = (overrideTheme?: AppTheme) => {
             const root = document.documentElement;
             root.style.setProperty(
                 '--theme-content-font-family',
-                'dynamic-font, "Noto Sans JP", "Noto Sans Hebrew", sans-serif',
+                'Vazirmatn, dynamic-font, "Noto Sans JP", "Noto Sans Hebrew", sans-serif',
             );
 
             if (!textStyleRef.current) {
@@ -153,7 +153,7 @@ export const useAppTheme = (overrideTheme?: AppTheme) => {
             const root = document.documentElement;
             root.style.setProperty(
                 '--theme-content-font-family',
-                `${builtIn}, "Noto Sans JP", "Noto Sans Hebrew", sans-serif`,
+                `Vazirmatn, ${builtIn}, "Noto Sans JP", "Noto Sans Hebrew", sans-serif`,
             );
         }
     }, [builtIn, custom, system, type]);

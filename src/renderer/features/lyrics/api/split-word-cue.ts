@@ -8,6 +8,9 @@ const LONG_WORD_DURATION_MS = 1000;
 const MIN_LETTER_MS = 70;
 const GRAPHEME_WRAP_RE =
     /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}]/u;
+// Arabic-script words are joined across letters; splitting them corrupts the
+// shaping, so they animate as a whole word.
+const RTL_JOINED_SCRIPT_RE = /[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}]/u;
 
 export type SplitWordCue = SyncedWordCue & {
     isWrapAfter?: boolean;
@@ -16,7 +19,7 @@ export type SplitWordCue = SyncedWordCue & {
 const splitIntoLetters = (durationMs: number, text: string): null | SplitWordCue[] => {
     const core = text.replace(TRAILING_WS_RE, '');
 
-    if (core.length <= 1 || BREAK_CHAR_RE.test(core)) {
+    if (core.length <= 1 || BREAK_CHAR_RE.test(core) || RTL_JOINED_SCRIPT_RE.test(core)) {
         return null;
     }
 
