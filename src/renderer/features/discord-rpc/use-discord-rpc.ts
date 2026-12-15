@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import { api } from '/@/renderer/api';
 import { useItemImageUrl } from '/@/renderer/components/item-image/item-image';
+import { getItunesAlbumArt } from '/@/renderer/features/discord-rpc/itunes-art';
 import { usePlayerEvents } from '/@/renderer/features/player/audio-player/hooks/use-player-events';
 import {
     useIsRadioActive,
@@ -306,6 +307,16 @@ export const useDiscordRpc = () => {
 
                 if (albumInfoJson.album?.image?.[3]['#text']) {
                     activity.largeImageKey = albumInfoJson.album.image[3]['#text'];
+                }
+            }
+
+            // Public https cover from the iTunes catalogue when the server art
+            // is only reachable over LAN - Discord cannot fetch those URLs.
+            if (!activity.largeImageKey) {
+                const itunesArt = await getItunesAlbumArt(song);
+
+                if (itunesArt) {
+                    activity.largeImageKey = itunesArt;
                 }
             }
 
